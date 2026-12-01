@@ -4,6 +4,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -72,7 +73,7 @@ PluginComponent {
             spacing: Theme.spacingXS
             anchors.verticalCenter: parent.verticalCenter
 
-            DankIcon {
+            DIcon {
                 name: BatteryService.batteryAvailable ? BatteryService.getBatteryIcon() : "bolt"
                 color: BatteryService.isLowBattery && !BatteryService.isCharging ? Theme.error : Theme.surfaceText
                 size: Theme.iconSize - 6
@@ -99,7 +100,7 @@ PluginComponent {
         Column {
             spacing: Theme.spacingXS
 
-            DankIcon {
+            DIcon {
                 name: BatteryService.batteryAvailable ? BatteryService.getBatteryIcon() : "bolt"
                 color: BatteryService.isLowBattery && !BatteryService.isCharging ? Theme.error : Theme.surfaceText
                 size: Theme.iconSize - 6
@@ -135,7 +136,7 @@ PluginComponent {
                 height: 48
                 spacing: Theme.spacingM
 
-                DankIcon {
+                DIcon {
                     name: BatteryService.batteryAvailable ? BatteryService.getBatteryIcon() : "power"
                     size: Theme.iconSizeLarge
                     color: {
@@ -210,7 +211,7 @@ PluginComponent {
                     color: closeArea.containsMouse ? Theme.errorHover : "transparent"
                     anchors.top: parent.top
 
-                    DankIcon {
+                    DIcon {
                         anchors.centerIn: parent
                         name: "close"
                         size: Theme.iconSize - 4
@@ -307,7 +308,7 @@ PluginComponent {
                 anchors.horizontalCenter: parent.horizontalCenter
                 height: profileButtonGroup.height * profileButtonGroup.scale
 
-                DankButtonGroup {
+                DButtonGroup {
                     id: profileButtonGroup
                     scale: Math.min(1, parent.width / implicitWidth)
                     transformOrigin: Item.Center

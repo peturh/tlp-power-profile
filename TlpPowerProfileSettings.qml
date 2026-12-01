@@ -4,6 +4,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: settings
@@ -138,7 +139,7 @@ PluginSettings {
                                 width: parent.width
                                 spacing: Theme.spacingS
 
-                                DankTextField {
+                                DTextField {
                                     id: iconField
                                     width: 80
                                     text: row.modelData.icon || ""
@@ -147,7 +148,7 @@ PluginSettings {
                                     onActiveFocusChanged: if (!activeFocus) profileList.updateField(row.index, "icon", text)
                                 }
 
-                                DankTextField {
+                                DTextField {
                                     width: parent.width - iconField.width - removeBtn.width - parent.spacing * 2
                                     text: row.modelData.label || ""
                                     placeholderText: "Profile name"
@@ -180,7 +181,7 @@ PluginSettings {
                                 }
                             }
 
-                            DankTextField {
+                            DTextField {
                                 width: parent.width
                                 text: row.modelData.command || ""
                                 placeholderText: "tlp ac"
@@ -192,7 +193,7 @@ PluginSettings {
                 }
             }
 
-            DankButton {
+            DButton {
                 text: "Add profile"
                 iconName: "add"
                 onClicked: {
@@ -273,7 +274,7 @@ PluginSettings {
                 unit: "%"
             }
 
-            DankButton {
+            DButton {
                 text: "Apply thresholds"
                 iconName: "battery_charging_full"
                 onClicked: {
